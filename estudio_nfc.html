@@ -45,6 +45,9 @@ details.sec{background:var(--card);border:1px solid var(--line);border-radius:16
 details.sec>summary{list-style:none;cursor:pointer;min-height:56px;padding:14px 16px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
 details.sec>summary::-webkit-details-marker{display:none}
 details.sec>summary::after{content:"";width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+.st{margin-left:auto;margin-right:14px;font-size:13px;font-weight:600;color:var(--mut)}.st.on{color:var(--ok)}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}.res b{display:block}.res .linha{margin-top:10px}.res a{display:flex;align-items:center;min-height:48px;padding:0 8px;color:#1A5FC4}
+.caixa{background:var(--bg);border-radius:12px;padding:14px;margin-bottom:14px}.caixa>button{width:100%;margin-bottom:12px}.caixa h3{margin:0 0 6px;font-size:16px}.caixa summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;text-decoration:underline}
 details.sec[open]>summary::after{transform:rotate(-135deg)}
 .corpo{padding:0 16px 16px}
 label.c{display:block;margin-bottom:12px;font-size:14px;font-weight:600}
@@ -126,7 +129,7 @@ main.duplo .fone{height:calc(100vh - 330px)}
 
 <section class="aba" id="a-editar">
 <h2>Editar</h2>
-<p class="mut">Tudo é salvo sozinho enquanto você digita.</p>
+<p class="mut">Tudo é salvo sozinho enquanto você digita. <b>Só o nome é obrigatório.</b> O resto é opcional: deixe vazio ou desligue o que o comércio não tem.</p>
 <form id="form" autocomplete="off">
 <div class="modos" role="radiogroup" aria-label="Tipo de placa">
 <label><input type="radio" name="modo" value="direto"><b>Link direto</b>A placa abre um lugar só, como o Instagram</label>
@@ -147,32 +150,55 @@ main.duplo .fone{height:calc(100vh - 330px)}
 <label class="c soPagina">Horário <small>opcional</small><input data-b="horario" placeholder="Seg a sáb, 9h às 18h"></label>
 </div></details>
 
-<details class="sec" data-s="google"><summary>Avaliação no Google</summary><div class="corpo">
-<label class="c">Link para avaliar <small>o dono pega no Perfil da Empresa no Google, em "Pedir avaliações"</small><input data-b="google" type="url" inputmode="url" placeholder="https://g.page/r/.../review"></label></div></details>
+<details class="sec" data-s="google"><summary>Avaliação no Google<span class="st soPagina" data-st="google"></span></summary><div class="corpo">
+<label class="chk soPagina"><input type="checkbox" data-b="mostrar.google">Mostrar na página</label>
+<div class="caixa"><h3>Achar o local pelo nome</h3>
+<label class="c">Nome do comércio no Google<input data-b="busca.nome" placeholder="igual ao da fachada"></label>
+<label class="c">Fica dentro de shopping ou galeria? <small>opcional. Escreva o nome do shopping</small><input data-b="busca.shopping"></label>
+<label class="c">Cidade<input data-b="busca.cidade"></label>
+<button type="button" class="pri" id="procurar">Procurar</button>
+<div id="resultados" aria-live="polite"></div>
+<div id="manual"><p>O nome já fica copiado e o site do Google abre em outra aba. Lá:</p>
+<ol><li>Cole o nome na caixa de busca do mapa e escolha o comércio na lista, <b>não o shopping</b>.</li><li>Aparece um código que começa com <b>ChIJ</b> (o Google chama de Place ID). Copie.</li><li>Volte e cole aqui:</li></ol>
+<label class="c">Código do local<input id="codigo" autocapitalize="none" spellcheck="false" placeholder="ChIJ..."></label>
+<button type="button" id="usarCodigo">Usar este código</button></div>
+<details id="auto"><summary>Quero que a lista apareça aqui dentro</summary>
+<p>O Google dá uma chave de teste grátis, sem cartão. Uma chave é uma senha que libera a busca, até 100 por dia. O Google avisa que ela é só para testes. Para atender clientes, use o jeito de cima, que não precisa de chave.</p>
+<ol><li><a href="https://developers.google.com/maps/demo-key?hl=pt-br" target="_blank" rel="noopener">Abra esta página do Google</a> e entre com seu Gmail.</li><li>Clique em <b>Receber uma chave de demonstração</b> e aceite os termos.</li><li>Copie a chave e cole aqui:</li></ol>
+<label class="c">Chave do Google <small>fica só neste aparelho e não vai no backup</small><input id="chaveG" autocapitalize="none" spellcheck="false" autocomplete="off"></label></details>
+</div>
+<label class="c">Link para avaliar <small>preenchido pela busca acima. O dono também pode pegar no Perfil da Empresa, em "Pedir avaliações"</small><input data-b="google" type="url" inputmode="url" placeholder="https://g.page/r/.../review"></label>
+<button type="button" id="testarG" style="width:100%">Testar o link de avaliação</button></div></details>
 
-<details class="sec" data-s="instagram"><summary>Instagram</summary><div class="corpo">
+<details class="sec" data-s="instagram"><summary>Instagram<span class="st soPagina" data-st="instagram"></span></summary><div class="corpo">
+<label class="chk soPagina"><input type="checkbox" data-b="mostrar.instagram">Mostrar na página</label>
 <label class="c">Nome do perfil<input data-b="instaUser" autocapitalize="none" spellcheck="false" placeholder="@perfil"></label>
 <label class="c">Link do perfil <small>opcional. Pode deixar vazio</small><input data-b="instaUrl" type="url" inputmode="url"></label></div></details>
 
-<details class="sec" data-s="pix"><summary>Pix</summary><div class="corpo">
+<details class="sec" data-s="pix"><summary>Pix<span class="st soPagina" data-st="pix"></span></summary><div class="corpo">
+<label class="chk soPagina"><input type="checkbox" data-b="mostrar.pix">Mostrar na página</label>
 <div class="g2"><label class="c">Tipo de chave<select data-b="pix.tipo"><option>CNPJ</option><option>CPF</option><option>Celular</option><option>E-mail</option><option>Aleatória</option></select></label>
 <label class="c">Nome de quem recebe<input data-b="pix.beneficiario"></label></div>
 <label class="c">Chave Pix<input data-b="pix.chave" autocapitalize="none" spellcheck="false"></label></div></details>
 
-<details class="sec" data-s="wifi"><summary>Wi-Fi</summary><div class="corpo">
+<details class="sec" data-s="wifi"><summary>Wi-Fi<span class="st soPagina" data-st="wifi"></span></summary><div class="corpo">
+<label class="chk soPagina"><input type="checkbox" data-b="mostrar.wifi">Mostrar na página</label>
 <p class="mut">Qualquer pessoa com o link vê essa senha. Use a rede de visitantes, nunca a do caixa.</p>
 <div class="g2"><label class="c">Nome da rede<input data-b="wifi.rede" autocapitalize="none" spellcheck="false"></label>
 <label class="c">Senha<input data-b="wifi.senha" autocapitalize="none" spellcheck="false"></label></div></div></details>
 
-<details class="sec" data-s="whatsapp"><summary>WhatsApp</summary><div class="corpo">
+<details class="sec" data-s="whatsapp"><summary>WhatsApp<span class="st soPagina" data-st="whatsapp"></span></summary><div class="corpo">
+<label class="chk soPagina"><input type="checkbox" data-b="mostrar.whatsapp">Mostrar na página</label>
 <label class="c">Número com DDD<input data-b="whats.numero" type="tel" inputmode="tel" placeholder="(91) 9...."></label>
 <label class="c">Mensagem pronta <small>já aparece escrita para quem tocar no botão</small><textarea data-b="whats.msg"></textarea></label></div></details>
 
-<details class="sec" data-s="maps"><summary>Endereço e mapa</summary><div class="corpo">
+<details class="sec" data-s="maps"><summary>Endereço e mapa<span class="st soPagina" data-st="maps"></span></summary><div class="corpo">
+<label class="chk soPagina"><input type="checkbox" data-b="mostrar.maps">Mostrar na página</label>
 <label class="c">Endereço<input data-b="endereco"></label>
 <label class="c">Link do Google Maps <small>opcional. Vazio, procura pelo endereço acima</small><input data-b="maps" type="url" inputmode="url"></label></div></details>
 
-<details class="sec" data-s="extra"><summary>Outro botão</summary><div class="corpo">
+<details class="sec" data-s="extra"><summary>Outro botão<span class="st soPagina" data-st="extra"></span></summary><div class="corpo">
+<label class="chk soPagina"><input type="checkbox" data-b="mostrar.extra">Mostrar na página</label>
 <label class="c">O que está escrito no botão<input data-b="extra.rotulo" maxlength="40" placeholder="Reservar festa"></label>
 <label class="c">Link que o botão abre<input data-b="extra.url" type="url" inputmode="url" placeholder="https://..."></label></div></details>
 
@@ -233,7 +259,8 @@ const slugar=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowe
 /* ---------- dados ---------- */
 const VAZIO={nome:'',subtitulo:'',slug:'',iniciais:'',logo:'',cor:'#0F766E',horario:'',modo:'hub',direto:'google',google:'',instaUser:'',instaUrl:'',
 pix:{tipo:'CNPJ',beneficiario:'',chave:''},wifi:{rede:'',senha:''},whats:{numero:'',msg:''},endereco:'',maps:'',extra:{rotulo:'',url:''},
-cardapio:{ativo:false,titulo:'Cardápio',categorias:[]},arte:{modelo:'hub',url:''}};
+cardapio:{ativo:false,titulo:'Cardápio',categorias:[]},arte:{modelo:'hub',url:''},busca:{nome:'',shopping:'',cidade:'Belém, PA'},
+mostrar:{google:true,instagram:true,pix:true,wifi:true,whatsapp:true,maps:true,extra:true}};
 const OPCOES={modo:['direto','hub','cardapio'],direto:['google','instagram','whatsapp','maps','extra']};
 const MODELOS=['google','instagram','pix','wifi','hub'];
 
@@ -252,18 +279,19 @@ function normalizar(c){ // aceita só os campos conhecidos, com o tipo certo
   o.cardapio.categorias=(Array.isArray(cs)?cs:[]).filter(Boolean).map(k=>({nome:t(k.nome),itens:(Array.isArray(k.itens)?k.itens:[]).filter(Boolean).map(i=>({nome:t(i.nome),desc:t(i.desc),preco:t(i.preco)}))}));
   o.id=c&&typeof c.id==='string'&&/^[a-z0-9]{4,40}$/i.test(c.id)?c.id:uid();
   o.em=Number(c&&c.em)||0;
+  if(o.wifi.senha==='troque-esta-senha'){o.mostrar.wifi=false;o.wifi={rede:'',senha:''};} // Wi-Fi de mentira do exemplo antigo
   return o;
 }
 const exemplo=()=>normalizar({nome:'Parque Infantil (Piloto)',subtitulo:'Diversão para a criançada em Belém',slug:'parque',iniciais:'PI',cor:'#0F766E',horario:'Todos os dias, 16h às 22h',modo:'hub',
 google:'https://search.google.com/local/writereview?placeid=COLE_O_PLACE_ID',instaUser:'@parque.exemplo',
-pix:{tipo:'CNPJ',beneficiario:'Nome do beneficiário (exemplo)',chave:'COLE-A-CHAVE-PIX'},wifi:{rede:'Parque_Visitantes',senha:'troque-esta-senha'},
+pix:{tipo:'CNPJ',beneficiario:'Nome do beneficiário (exemplo)',chave:'COLE-A-CHAVE-PIX'},mostrar:{wifi:false},
 whats:{numero:'(91) 90000-0000',msg:'Olá! Vim pela plaquinha do parque e quero uma informação.'},endereco:'Belém, PA',
 cardapio:{ativo:true,titulo:'Tabela de preços',categorias:[{nome:'Brinquedos',itens:[{nome:'Pula-pula',desc:'15 minutos',preco:'10'},{nome:'Piscina de bolinhas',desc:'20 minutos',preco:'12,50'}]}]}});
 
 let db,erroSalvar=false;
 function ler(){
-  try{const x=JSON.parse(localStorage.getItem(CHAVE));if(x&&Array.isArray(x.clientes))return{clientes:x.clientes.map(normalizar),sel:x.sel,usuario:lerUsuario(x.usuario),ajuda:x.ajuda!==false};}catch(e){}
-  const e=exemplo();return{clientes:[e],sel:e.id,usuario:'',ajuda:true};
+  try{const x=JSON.parse(localStorage.getItem(CHAVE));if(x&&Array.isArray(x.clientes))return{clientes:x.clientes.map(normalizar),sel:x.sel,usuario:lerUsuario(x.usuario),chaveG:typeof x.chaveG==='string'?x.chaveG:'',ajuda:x.ajuda!==false};}catch(e){}
+  const e=exemplo();return{clientes:[e],sel:e.id,usuario:'',chaveG:'',ajuda:true};
 }
 function gravar(){
   try{localStorage.setItem(CHAVE,JSON.stringify(db));erroSalvar=false;return true;}
@@ -288,6 +316,12 @@ const L={
   maps:c=>url(c.maps)||(c.endereco.trim()?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.endereco.trim()):''),
   extra:c=>url(c.extra.url)
 };
+// cliente como ele aparece na página: itens desligados contam como vazios
+function vis(c){
+  if(c.modo==='direto')return c;const m=c.mostrar,o={...c};
+  if(!m.google)o.google='';if(!m.instagram)o.instaUser=o.instaUrl='';if(!m.pix)o.pix={tipo:'',beneficiario:'',chave:''};if(!m.wifi)o.wifi={rede:'',senha:''};
+  if(!m.whatsapp)o.whats={numero:'',msg:''};if(!m.maps)o.maps=o.endereco='';if(!m.extra)o.extra={rotulo:'',url:''};return o;
+}
 const enderecoPagina=c=>db.usuario&&c.slug?`https://${db.usuario}.github.io/${c.slug}/`:'';
 const urlFinal=c=>url(c.arte.url)||(c.arte.url.trim()?'':c.modo==='direto'?L[c.direto](c):enderecoPagina(c));
 const modelo=c=>c.modo!=='direto'?c.arte.modelo:['google','instagram'].includes(c.direto)?c.direto:'hub';
@@ -361,6 +395,7 @@ function menuHtml(c){
     (w?`<a class="zap" href="${esc(w)}" target="_blank" rel="noopener">${IC.whatsapp}Chamar no WhatsApp</a>`:'');
 }
 function pagina(c){
+  c=vis(c);
   const card=(t,href,tit,sub)=>href?`<a class="k ${t}-k" href="${esc(href)}" target="_blank" rel="noopener"><span class="i ${t}">${IC[t]}</span><span class="x"><b>${esc(tit)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span><span class="s">${IC.seta}</span></a>`:'';
   const cab=(t,tit)=>`<div class="k"><span class="i ${t}">${IC[t]}</span><span class="x"><b>${tit}</b></span></div>`;
   const pix=c.pix.chave.trim(),rede=c.wifi.rede.trim(),senha=c.wifi.senha.trim();
@@ -440,21 +475,25 @@ function preencher(){
   const c=cli();$('#atual').textContent=c?c.nome||'Sem nome':'';if(!c)return;
   $$('[data-b]').forEach(e=>{const v=pega(c,e.dataset.b);e.type==='checkbox'?e.checked=v:e.value=v;});
   $$('[name=modo]').forEach(r=>r.checked=r.value===c.modo);
-  $('#arqLogo').value='';visivel();categorias();
+  $('#arqLogo').value='';nBusca++;$('#resultados').innerHTML='';$('#codigo').value='';$('#chaveG').value=db.chaveG;visivel();categorias();estados();modoBusca();
 }
 function visivel(){
   const c=cli(),d=c.modo==='direto';
-  $('#destino').hidden=!d;$$('.soPagina').forEach(x=>x.hidden=d);
+  $('#destino').hidden=!d;
   $$('details[data-s]').forEach(s=>s.hidden=d&&s.dataset.s!==c.direto);
   if(d)$(`details[data-s=${c.direto}]`).open=true;
   if(c.modo==='cardapio')$('details[data-s=cardapio]').open=true;
-  $('#cardAtivo').hidden=c.modo!=='hub';
+  $$('.soPagina').forEach(x=>x.hidden=d);$('#cardAtivo').hidden=c.modo!=='hub';
   $('#tiraLogo').hidden=!c.logo;
+}
+function estados(){
+  const c=cli();if(!c)return;const v=vis(c),tem={google:x=>L.google(x),instagram:x=>L.instagram(x),pix:x=>x.pix.chave.trim(),wifi:x=>x.wifi.rede.trim(),whatsapp:x=>L.whatsapp(x),maps:x=>L.maps(x),extra:x=>L.extra(x)};
+  $$('[data-st]').forEach(e=>{const k=e.dataset.st,on=!!tem[k](v);e.textContent=!c.mostrar[k]?'Desligado':on?'Aparece':'Vazio';e.classList.toggle('on',on);});
 }
 let ts,tp;
 function mudou(){
   const c=cli();c.em=Date.now();$('#atual').textContent=c.nome||'Sem nome';
-  clearTimeout(ts);ts=setTimeout(gravar,250);
+  estados();clearTimeout(ts);ts=setTimeout(gravar,250);
   clearTimeout(tp);tp=setTimeout(()=>{if(!$('#a-preview').hidden)preview();if(aba==='arte')arte();},200);
 }
 function categorias(){
@@ -463,11 +502,44 @@ ${k.itens.map((x,j)=>`<div class="item" data-j="${j}"><div class="topo"><label c
 <button type="button" data-m="additem" style="width:100%">Adicionar item</button></div>`).join('');
 }
 
+/* ---------- achar o local no Google ---------- */
+const FINDER='https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder?hl=pt-br';
+const acharCodigo=t=>(String(t).match(/(?:^|[^\w-])((?:ChIJ|GhIJ)[\w-]{15,})/)||[])[1]||'';
+const linkAvaliar=id=>'https://search.google.com/local/writereview?placeid='+encodeURIComponent(id);
+function modoBusca(){const tem=!!db.chaveG;$('#manual').hidden=tem;$('#procurar').textContent=tem?'Procurar':'Copiar o nome e abrir o site do Google';}
+function textoBusca(c){const b=c.busca;return[b.nome.trim()||c.nome.replace(/\(.*?\)/g,'').trim(),b.shopping.trim(),b.cidade.trim()].filter(Boolean).join(', ');}
+function usarLocal(id){
+  const c=cli();c.google=linkAvaliar(id);c.mostrar.google=true;
+  if(!c.maps.trim()||/query_place_id=/.test(c.maps))c.maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(textoBusca(c)||'local')+'&query_place_id='+encodeURIComponent(id);
+  $('[data-b=google]').value=c.google;$('[data-b=maps]').value=c.maps;$('[data-b="mostrar.google"]').checked=true;
+  mudou();toast('Pronto. Toque em Testar o link de avaliação.');
+}
+let nBusca=0;
+async function procurar(){
+  const c=cli(),q=textoBusca(c),R=$('#resultados');
+  if(!(c.busca.nome.trim()||c.nome.trim())){toast('Escreva o nome do comércio.');$('[data-b="busca.nome"]').focus();return;}
+  if(!db.chaveG){await copiar(q,'Nome copiado. Cole na busca do mapa.');open(FINDER,'_blank','noopener');return;}
+  const n=++nBusca;R.innerHTML='<p>Procurando...</p>';$('#procurar').disabled=true;
+  let h='';
+  try{
+    const f=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':db.chaveG,'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.primaryType,places.googleMapsUri'},body:JSON.stringify({textQuery:q,languageCode:'pt-BR',regionCode:'BR',pageSize:8})});
+    const j=await f.json().catch(()=>({}));
+    if(!f.ok){const m=JSON.stringify(j);
+      h=avisos([f.status===429?'Acabaram as buscas grátis de hoje. Tente amanhã ou use o jeito sem chave.':/API_KEY_INVALID/.test(m)?'O Google não aceitou a chave. Copie de novo, sem espaços.':'O Google recusou esta busca. Use o jeito sem chave, logo abaixo.'],'erro');$('#manual').hidden=false;}
+    else{const l=(j.places||[]).filter(x=>x&&acharCodigo(x.id));
+      h=l.length?'<p>Qual é o seu? Escolha o comércio, não o shopping.</p>'+l.map(x=>{const nome=x.displayName&&x.displayName.text||'Sem nome',shop=x.primaryType==='shopping_mall'||(!!c.busca.shopping.trim()&&slugar(nome)===slugar(c.busca.shopping)),m=url(x.googleMapsUri);
+        return`<div class="res"><b>${esc(nome)}</b>${esc(x.formattedAddress||'')}${shop?'<div class="aviso" style="margin:10px 0 0">Parece ser o shopping inteiro. A avaliação iria para o shopping.</div>':''}<div class="linha"><button type="button" data-local="${esc(x.id)}">É este</button>${m?`<a href="${esc(m)}" target="_blank" rel="noopener">Ver no mapa</a>`:''}</div></div>`;}).join('')+'<p class="mut" translate="no">Google Maps</p>'
+        :avisos(['O Google não achou esse nome. Tente como está na fachada, ou sem o nome do shopping. Se nem no Google Maps ele aparece, o dono precisa criar primeiro o Perfil da Empresa no Google (é grátis).']);}
+  }catch(e){h=avisos(['Não consegui falar com o Google. Confira a internet e tente de novo.'],'erro');}
+  if(n===nBusca){R.innerHTML=h;}$('#procurar').disabled=false;
+}
+
 /* ---------- preview ---------- */
 let rolagem=0,rolagemId='';
 addEventListener('message',e=>{if(e.source===$('#pv').contentWindow&&e.data&&typeof e.data.y==='number')rolagem=e.data.y;});
 const MARCA=/COLE[_-]|exemplo|troque-esta|90000-0000/i;
 function pendencias(c){
+  const real=c;c=vis(c);
   const usa=c.modo==='direto'?[[{google:c.google,instagram:c.instaUser+c.instaUrl,whatsapp:c.whats.numero,maps:c.maps,extra:c.extra.url}[c.direto],'o link que a placa abre']]
     :[[c.google,'link do Google'],[c.instaUser+c.instaUrl,'Instagram'],[c.pix.chave+c.pix.beneficiario,'Pix'],[c.wifi.senha,'senha do Wi-Fi'],[c.whats.numero,'WhatsApp']];
   const a=[],troca=usa.filter(x=>MARCA.test(x[0])).map(x=>x[1]);
@@ -479,7 +551,7 @@ function pendencias(c){
     if(!c.slug)a.push('Falta o apelido no endereço. Preencha em Editar, Nome e aparência.');
     if(c.modo==='cardapio'&&!menuHtml(c))a.push('O cardápio está vazio. Adicione itens em Editar.');
   }
-  if(c.slug&&db.clientes.some(o=>o!==c&&o.slug===c.slug))a.push('Outro cliente já usa o apelido "'+c.slug+'". Troque um deles, senão uma página apaga a outra.');
+  if(c.slug&&db.clientes.some(o=>o!==real&&o.slug===c.slug))a.push('Outro cliente já usa o apelido "'+c.slug+'". Troque um deles, senão uma página apaga a outra.');
   return a;
 }
 function enderecoTela(){const c=cli(),u=c&&enderecoPagina(c);$('#endereco').textContent=u?'A página vai ficar em: '+u:'';}
@@ -509,6 +581,7 @@ function matriz(texto){try{const q=qrcode(0,'M');q.addData(texto);q.make();retur
 
 const FONTE='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
 function textoPlaca(c){
+  c=vis(c);
   const m=modelo(c),i=arroba(c);
   if(m==='google')return{t:'Avalie no Google',s:'Sua opinião ajuda muito a gente',r:'★★★★★',cr:'#FBBC04',cores:['#1A73E8','#FBBC04'],c:'#1A73E8'};
   if(m==='instagram')return{t:'Siga no Instagram',s:'Novidades e promoções por lá',r:i?'@'+i:'',cores:['#833AB4','#E1306C','#FCAF45'],c:'#833AB4'};
@@ -528,8 +601,8 @@ async function arte(){
   else if(!final)alertas.push(c.modo==='direto'?'Falta o link que a placa abre. Preencha em Editar.':!db.usuario?'Falta seu nome de usuário no GitHub. Preencha em Ver página, na parte Colocar na internet. Depois disso o QR aparece sozinho.':'Falta o apelido no endereço. Preencha em Editar, Nome e aparência.');
   if(final&&lib==='ok'){q=matriz(final);if(!q)erros.push('Este link é comprido demais para um QR.');}
   if(final&&c.modo!=='direto'&&c.slug){let p='';try{p=new URL(final).pathname;}catch(e){}if(!p.replace(/\/(index\.html)?$/,'').endsWith('/'+c.slug))alertas.push('Atenção: este link não termina com "'+c.slug+'", o apelido deste cliente. Pode ser a página de outro. Confira antes de imprimir.');}
-  if(c.modo!=='direto'){const f={google:[L.google(c),'o link do Google'],instagram:[L.instagram(c),'o Instagram'],pix:[c.pix.chave.trim(),'a chave Pix'],wifi:[c.wifi.rede.trim(),'o Wi-Fi']}[modelo(c)];
-    if(f&&!f[0])alertas.push('A placa promete isto, mas falta '+f[1]+' na página. Preencha em Editar.');}
+  if(c.modo!=='direto'){const k=vis(c),f={google:[L.google(k),'o link do Google'],instagram:[L.instagram(k),'o Instagram'],pix:[k.pix.chave.trim(),'a chave Pix'],wifi:[k.wifi.rede.trim(),'o Wi-Fi']}[modelo(c)];
+    if(f&&!f[0])alertas.push('A placa promete isto, mas '+f[1]+' não está na página. Preencha ou ligue em Editar, ou escolha outra placa.');}
   if(final&&!digitou&&MARCA.test(final))alertas.push('Este QR ainda leva a um link de mentira. Troque em Editar.');
   let h=avisos(erros,'erro')+avisos(alertas);
   if(lib==='erro')h='<div class="aviso erro"><b>Sem internet, não dá para criar o QR.</b> Conecte o aparelho e toque no botão abaixo.<button type="button" id="tentar">Tentar de novo</button></div>'+h;
@@ -609,6 +682,8 @@ $('#arqBackup').addEventListener('change',async e=>{
 function aoDigitar(e){
   const c=cli(),t=e.target;if(!c)return;
   if(t.dataset.b){poe(c,t.dataset.b,t.type==='checkbox'?t.checked:t.value);
+    if(t.dataset.b.startsWith('busca.')){$('#resultados').innerHTML='';nBusca++;}
+    if(t.dataset.b==='google'&&!/^\s*https?:/i.test(t.value)&&acharCodigo(t.value)){usarLocal(acharCodigo(t.value));return;}
     if(t.dataset.b==='direto'){visivel();}
     mudou();}
   else if(t.name==='modo'){c.modo=t.value;visivel();mudou();}
@@ -636,6 +711,11 @@ $('#arqLogo').addEventListener('change',async e=>{
   }catch(_){toast('Não consegui abrir essa imagem. Tente outra foto.');}
   URL.revokeObjectURL(u);
 });
+$('#procurar').addEventListener('click',procurar);
+$('#resultados').addEventListener('click',e=>{const b=e.target.closest('[data-local]');if(b){usarLocal(b.dataset.local);$('#resultados').innerHTML='';}});
+$('#usarCodigo').addEventListener('click',()=>{const id=acharCodigo($('#codigo').value);if(id)usarLocal(id);else toast('Esse código não parece certo. Ele começa com ChIJ.');});
+$('#chaveG').addEventListener('input',e=>{db.chaveG=e.target.value.trim();gravar();modoBusca();});
+$('#testarG').addEventListener('click',()=>{const u=L.google(cli());u?open(u,'_blank','noopener'):toast('Ainda não tem link. Procure o local primeiro.');});
 $('#tiraLogo').addEventListener('click',()=>{cli().logo='';$('#arqLogo').value='';visivel();mudou();});
 $('#baixarHtml').addEventListener('click',()=>{baixar(new Blob([pagina(cli())],{type:'text/html;charset=utf-8'}),'index.html');toast('Página salva nos Downloads, com o nome index.html.');});
 $('#copiarHtml').addEventListener('click',()=>copiar(pagina(cli()),'Página copiada. Agora escolha o passo 2.'));
