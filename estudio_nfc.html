@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F7F9">
+<title>Estúdio NFC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231F2937'/%3E%3Cpath d='M7 8.5a6 6 0 0 1 0 7M10.5 6.5a10 10 0 0 1 0 11M14 4.5a14 14 0 0 1 0 15' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#F6F7F9;--card:#fff;--ink:#1F2937;--mut:#5B6472;--line:#DDE1E7;--soft:#EEF1F5;--pri:#1F2937;--ok:#0F766E;--bad:#B42318;--warn-bg:#FFF6DB;--warn:#6B4E00;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{padding:14px 16px 6px;max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;min-width:0}
+header h1{font-size:17px;margin:0;white-space:nowrap}
+#atual{margin-left:auto;font-size:14px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:8px 16px 24px}
+.aba{max-width:720px;margin:auto}
+h2{font-size:22px;margin:8px 0 12px;line-height:1.2}
+p{margin:0 0 12px}
+.mut{color:var(--mut);font-size:14px}
+button,.btn{font:inherit;font-weight:600;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7AA7F0;outline-offset:1px}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+button.pri:hover{background:#111827}
+button.bad{color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.linha{display:flex;flex-wrap:wrap;gap:8px}
+.linha>button{flex:1 1 auto}
+nav{position:fixed;z-index:10;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;min-height:56px;padding:4px 2px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+nav svg{width:24px;height:24px}
+nav button[aria-selected=true]{color:var(--ink);background:var(--soft)}
+.cli{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.cli.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cab{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.cab>div:last-child{min-width:0;overflow-wrap:anywhere}
+.cab b{display:block;line-height:1.25}
+.av{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:700;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:contain;background:#fff}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+details.sec>summary{list-style:none;cursor:pointer;min-height:56px;padding:14px 16px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:9px;height:9px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+.corpo{padding:0 16px 16px}
+label.c{display:block;margin-bottom:12px;font-size:14px;font-weight:600}
+label.c small{font-weight:400;color:var(--mut)}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);min-height:48px;padding:10px 12px;border:1px solid #C3C9D2;border-radius:10px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input[type=color]{padding:4px;width:84px}
+input[type=file]{padding:10px}
+.g2{display:grid;gap:0 12px}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}
+ol{margin:0;padding-left:22px}li{margin-bottom:12px}li button{display:block;width:100%;margin-top:8px}
+.modos{display:grid;gap:8px;margin-bottom:12px}
+@media(min-width:560px){.modos{grid-template-columns:repeat(3,1fr)}}
+.modos label{display:block;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:14px;color:var(--mut)}
+.modos b{display:block;color:var(--ink);font-size:16px}
+.modos input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.modos label:has(:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.modos label:has(:focus-visible){outline:3px solid #7AA7F0}
+.chk{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:600;margin-bottom:8px}
+.chk input{width:24px;height:24px;min-height:0;margin:0;flex:none}
+.cat{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.topo{display:flex;gap:6px;align-items:flex-end}
+.topo label{flex:1;min-width:0}
+.topo button{margin-bottom:12px;padding:0;width:48px;flex:none;font-size:18px}
+.item{background:var(--bg);border-radius:12px;padding:12px 12px 2px;margin-bottom:10px}
+.item .g3{display:grid;grid-template-columns:1fr 112px;gap:0 10px}
+.aviso{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;overflow-wrap:anywhere}
+.aviso.erro{background:#FEECEA;color:#8A1C12}
+.aviso button{margin-top:10px;display:block}
+.fone{width:min(100%,404px);height:min(780px,calc(100dvh - 300px));min-height:500px;margin:0 auto 14px;background:#111827;border-radius:38px;padding:11px;box-shadow:0 8px 24px rgba(31,41,55,.16)}
+.fone iframe{display:block;width:100%;height:100%;border:0;border-radius:28px;background:#F8FAFC}
+canvas{display:block;width:100%;max-width:560px;height:auto;margin:0 auto 14px;background:#fff;border:1px solid var(--line)}
+code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 32px));color:var(--ink)}
+dialog::backdrop{background:rgba(17,24,39,.45)}
+dialog h3{margin:0 0 8px;font-size:19px}
+dialog button{width:100%;margin-top:8px}
+#toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:#111827;color:#fff;border-radius:12px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);opacity:0;pointer-events:none;transition:opacity .15s}
+#toast.on{opacity:1}
+@media(min-width:1000px){
+body{padding-bottom:24px}
+nav{position:sticky;top:0;bottom:auto;max-width:720px;margin:8px auto;border:1px solid var(--line);border-radius:16px;padding:4px}
+nav button{flex-direction:row;min-height:48px;font-size:15px;gap:8px}
+#toast{bottom:28px}
+main.duplo{display:grid;grid-template-columns:minmax(0,1fr) 404px;gap:32px;align-items:start}
+main.duplo .aba{max-width:none;margin:0}
+main.duplo #a-preview{position:sticky;top:84px}
+main.duplo #publicar,main.duplo #a-preview>#pvPagina>[data-aba]{display:none}
+main.duplo .fone{height:calc(100vh - 330px)}
+#a-arte{max-width:1040px}
+.arte2{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+}
+</style>
+</head>
+<body>
+<header><h1>Estúdio NFC</h1><span id="atual"></span></header>
+<nav role="tablist" aria-label="Seções">
+<button role="tab" data-aba="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.500 2.400 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.900.9 3 2.900 3 5.500"/></svg>Clientes</button>
+<button role="tab" data-aba="editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/></svg>Editar</button>
+<button role="tab" data-aba="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M11 18.500h2"/></svg>Ver página</button>
+<button role="tab" data-aba="arte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-7v-3"/></svg>Placa e QR</button>
+</nav>
+<main id="main">
+
+<section class="aba" id="a-clientes">
+<h2>Clientes</h2>
+<details class="sec" id="ajuda"><summary>Como usar</summary><div class="corpo"><ol>
+<li><b>Clientes:</b> toque em Novo cliente, ou em Editar no exemplo.</li>
+<li><b>Editar:</b> preencha o que o cliente passou. O que ficar vazio não aparece.</li>
+<li><b>Ver página:</b> confira e coloque a página na internet.</li>
+<li><b>Placa e QR:</b> baixe a imagem, imprima e grave a etiqueta NFC.</li>
+</ol></div></details>
+<div id="lista"></div>
+<button class="pri" id="novo" style="width:100%;margin-bottom:24px">Novo cliente</button>
+<div class="linha"><button id="exportar">Salvar backup</button><button id="importar">Abrir backup</button></div>
+<input type="file" id="arqBackup" accept=".json,application/json" hidden>
+<p class="mut" style="margin-top:12px"><b>Backup é uma cópia de todos os seus clientes em um arquivo.</b> Eles ficam guardados só neste aparelho: se você limpar o navegador, eles somem. Salve um backup toda semana. Para levar os clientes do PC para o celular, salve aqui, mande o arquivo para o celular e toque em Abrir backup lá. Não mostre esse arquivo a ninguém, porque ele tem as senhas de Wi-Fi.</p>
+</section>
+
+<section class="aba" id="a-editar">
+<h2>Editar</h2>
+<p class="mut">Tudo é salvo sozinho enquanto você digita.</p>
+<form id="form" autocomplete="off">
+<div class="modos" role="radiogroup" aria-label="Tipo de placa">
+<label><input type="radio" name="modo" value="direto"><b>Link direto</b>A placa abre um lugar só, como o Instagram</label>
+<label><input type="radio" name="modo" value="hub"><b>Página com botões</b>Google, Instagram, Pix, Wi-Fi e mais</label>
+<label><input type="radio" name="modo" value="cardapio"><b>Cardápio ou preços</b>Lista de itens primeiro, botões depois</label>
+</div>
+<div id="destino"><label class="c">O que a placa abre
+<select data-b="direto"><option value="google">Avaliação no Google</option><option value="instagram">Instagram</option><option value="whatsapp">WhatsApp</option><option value="maps">Mapa (como chegar)</option><option value="extra">Outro link</option></select></label></div>
+
+<details class="sec" open><summary>Nome e aparência</summary><div class="corpo">
+<label class="c">Nome do comércio<input data-b="nome" maxlength="60"></label>
+<label class="c">Frase curta <small>opcional, aparece embaixo do nome</small><input data-b="subtitulo" maxlength="90"></label>
+<label class="c soPagina">Apelido no endereço <small>sem espaço nem acento. É o final do link da página. Não mude depois de gravar a etiqueta</small><input data-b="slug" autocapitalize="none" spellcheck="false" placeholder="parque"></label>
+<div class="g2"><label class="c soPagina">Iniciais <small>aparecem quando não há logo</small><input data-b="iniciais" maxlength="3"></label>
+<label class="c">Cor do comércio<input type="color" data-b="cor"></label></div>
+<label class="c">Logo <small>opcional. Escolha uma foto ou imagem</small><input type="file" id="arqLogo" accept="image/*"></label>
+<button type="button" id="tiraLogo" class="bad" style="margin-bottom:12px">Remover logo</button>
+<label class="c soPagina">Horário <small>opcional</small><input data-b="horario" placeholder="Seg a sáb, 9h às 18h"></label>
+</div></details>
+
+<details class="sec" data-s="google"><summary>Avaliação no Google</summary><div class="corpo">
+<label class="c">Link para avaliar <small>o dono pega no Perfil da Empresa no Google, em "Pedir avaliações"</small><input data-b="google" type="url" inputmode="url" placeholder="https://g.page/r/.../review"></label></div></details>
+
+<details class="sec" data-s="instagram"><summary>Instagram</summary><div class="corpo">
+<label class="c">Nome do perfil<input data-b="instaUser" autocapitalize="none" spellcheck="false" placeholder="@perfil"></label>
+<label class="c">Link do perfil <small>opcional. Pode deixar vazio</small><input data-b="instaUrl" type="url" inputmode="url"></label></div></details>
+
+<details class="sec" data-s="pix"><summary>Pix</summary><div class="corpo">
+<div class="g2"><label class="c">Tipo de chave<select data-b="pix.tipo"><option>CNPJ</option><option>CPF</option><option>Celular</option><option>E-mail</option><option>Aleatória</option></select></label>
+<label class="c">Nome de quem recebe<input data-b="pix.beneficiario"></label></div>
+<label class="c">Chave Pix<input data-b="pix.chave" autocapitalize="none" spellcheck="false"></label></div></details>
+
+<details class="sec" data-s="wifi"><summary>Wi-Fi</summary><div class="corpo">
+<p class="mut">Qualquer pessoa com o link vê essa senha. Use a rede de visitantes, nunca a do caixa.</p>
+<div class="g2"><label class="c">Nome da rede<input data-b="wifi.rede" autocapitalize="none" spellcheck="false"></label>
+<label class="c">Senha<input data-b="wifi.senha" autocapitalize="none" spellcheck="false"></label></div></div></details>
+
+<details class="sec" data-s="whatsapp"><summary>WhatsApp</summary><div class="corpo">
+<label class="c">Número com DDD<input data-b="whats.numero" type="tel" inputmode="tel" placeholder="(91) 9...."></label>
+<label class="c">Mensagem pronta <small>já aparece escrita para quem tocar no botão</small><textarea data-b="whats.msg"></textarea></label></div></details>
+
+<details class="sec" data-s="maps"><summary>Endereço e mapa</summary><div class="corpo">
+<label class="c">Endereço<input data-b="endereco"></label>
+<label class="c">Link do Google Maps <small>opcional. Vazio, procura pelo endereço acima</small><input data-b="maps" type="url" inputmode="url"></label></div></details>
+
+<details class="sec" data-s="extra"><summary>Outro botão</summary><div class="corpo">
+<label class="c">O que está escrito no botão<input data-b="extra.rotulo" maxlength="40" placeholder="Reservar festa"></label>
+<label class="c">Link que o botão abre<input data-b="extra.url" type="url" inputmode="url" placeholder="https://..."></label></div></details>
+
+<details class="sec" data-s="cardapio"><summary>Cardápio ou tabela de preços</summary><div class="corpo">
+<label class="chk" id="cardAtivo"><input type="checkbox" data-b="cardapio.ativo">Mostrar na página</label>
+<label class="c">Título<input data-b="cardapio.titulo" placeholder="Cardápio"></label>
+<div id="cats"></div>
+<button type="button" data-m="addcat" style="width:100%;margin-top:8px">Adicionar categoria</button>
+</div></details>
+<button type="button" class="pri" data-aba="preview" style="width:100%">Ver como ficou</button>
+</form>
+</section>
+
+<section class="aba" id="a-preview">
+<h2>Ver página</h2>
+<div id="pvAvisos"></div>
+<div id="pvPagina">
+<div class="fone"><iframe id="pv" title="Página pública do cliente" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" allow="clipboard-write"></iframe></div>
+<div class="linha" style="margin-bottom:16px"><button class="pri" id="baixarHtml">Baixar página do cliente</button></div>
+<details class="sec" id="publicar" open><summary>Colocar na internet</summary><div class="corpo">
+<label class="c">Seu nome de usuário no GitHub <small>preencha uma vez só. GitHub é o site gratuito que guarda as páginas; veja o guia para criar a conta</small><input id="usuario" autocapitalize="none" spellcheck="false" placeholder="ex.: evandroplacas"></label>
+<p id="endereco" class="mut"></p>
+<ol><li><button type="button" id="copiarHtml">Copiar a página</button></li>
+<li>Escolha um:<button type="button" id="ghNovo">Primeira vez deste cliente</button><button type="button" id="ghEditar">Atualizar página que já existe</button></li>
+<li>No GitHub, toque no espaço grande e cole. Se for atualização, apague antes todo o texto antigo. Depois toque no botão verde <b>Commit changes</b> (salvar) duas vezes.</li>
+<li>Espere até 10 minutos.<button type="button" id="abrirPub">Abrir a página na internet</button></li></ol></div></details>
+<button type="button" data-aba="arte" style="width:100%">Fazer a placa</button>
+</div>
+<div id="pvDireto"></div>
+</section>
+
+<section class="aba" id="a-arte">
+<h2>Placa e QR</h2>
+<div class="arte2">
+<div>
+<label class="c" id="lblModelo">O que está escrito na placa<select data-b="arte.modelo"><option value="google">Avalie no Google</option><option value="instagram">Siga no Instagram</option><option value="pix">Pague no Pix</option><option value="wifi">Conecte no Wi-Fi</option><option value="hub">Tudo em um só lugar</option></select></label>
+<p id="linkPlaca" style="overflow-wrap:anywhere"></p>
+<label class="c">Usar outro link <small>opcional. Normalmente fica vazio</small><input data-b="arte.url" type="url" inputmode="url" autocapitalize="none" spellcheck="false"></label>
+<div id="arteAvisos" aria-live="polite"></div>
+<div class="linha" style="margin-bottom:18px"><button class="pri" id="baixarPng">Baixar placa (imagem)</button><button id="copiarUrl">Copiar link da etiqueta NFC</button></div>
+<p class="mut">Teste antes de imprimir: aponte a câmera do celular para o QR do desenho. Na etiqueta NFC, grave este mesmo link.</p>
+</div>
+<div><canvas id="cv" width="1200" height="1200" role="img" aria-label="Arte da placa"></canvas></div>
+</div>
+</section>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const CHAVE='estudio_nfc_v1';
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const slugar=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+
+/* ---------- dados ---------- */
+const VAZIO={nome:'',subtitulo:'',slug:'',iniciais:'',logo:'',cor:'#0F766E',horario:'',modo:'hub',direto:'google',google:'',instaUser:'',instaUrl:'',
+pix:{tipo:'CNPJ',beneficiario:'',chave:''},wifi:{rede:'',senha:''},whats:{numero:'',msg:''},endereco:'',maps:'',extra:{rotulo:'',url:''},
+cardapio:{ativo:false,titulo:'Cardápio',categorias:[]},arte:{modelo:'hub',url:''}};
+const OPCOES={modo:['direto','hub','cardapio'],direto:['google','instagram','whatsapp','maps','extra']};
+const MODELOS=['google','instagram','pix','wifi','hub'];
+
+const lerUsuario=v=>{v=String(v||'').trim().replace(/^https?:\/\//i,'').replace(/^(www\.)?github\.com\//i,'').replace(/^@/,'').split(/[\/.]/)[0];return /^[a-z\d](?:[a-z\d-]{0,38})$/i.test(v)?v.toLowerCase():'';};
+function normalizar(c){ // aceita só os campos conhecidos, com o tipo certo
+  const mescla=(base,x)=>{const o={};for(const k in base){const b=base[k],v=x&&typeof x==='object'?x[k]:undefined;
+    if(Array.isArray(b))o[k]=[];
+    else if(b&&typeof b==='object')o[k]=mescla(b,v);
+    else o[k]=typeof v===typeof b?v:(typeof b==='string'&&typeof v==='number'?String(v):b);}return o;};
+  const o=mescla(VAZIO,c), t=v=>v==null?'':String(v);
+  for(const k in OPCOES)if(!OPCOES[k].includes(o[k]))o[k]=VAZIO[k];
+  if(!MODELOS.includes(o.arte.modelo))o.arte.modelo='hub';
+  if(!/^#[0-9a-f]{6}$/i.test(o.cor))o.cor=VAZIO.cor;
+  if(!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(o.logo))o.logo='';
+  const cs=c&&c.cardapio&&c.cardapio.categorias;
+  o.cardapio.categorias=(Array.isArray(cs)?cs:[]).filter(Boolean).map(k=>({nome:t(k.nome),itens:(Array.isArray(k.itens)?k.itens:[]).filter(Boolean).map(i=>({nome:t(i.nome),desc:t(i.desc),preco:t(i.preco)}))}));
+  o.id=c&&typeof c.id==='string'&&/^[a-z0-9]{4,40}$/i.test(c.id)?c.id:uid();
+  o.em=Number(c&&c.em)||0;
+  return o;
+}
+const exemplo=()=>normalizar({nome:'Parque Infantil (Piloto)',subtitulo:'Diversão para a criançada em Belém',slug:'parque',iniciais:'PI',cor:'#0F766E',horario:'Todos os dias, 16h às 22h',modo:'hub',
+google:'https://search.google.com/local/writereview?placeid=COLE_O_PLACE_ID',instaUser:'@parque.exemplo',
+pix:{tipo:'CNPJ',beneficiario:'Nome do beneficiário (exemplo)',chave:'COLE-A-CHAVE-PIX'},wifi:{rede:'Parque_Visitantes',senha:'troque-esta-senha'},
+whats:{numero:'(91) 90000-0000',msg:'Olá! Vim pela plaquinha do parque e quero uma informação.'},endereco:'Belém, PA',
+cardapio:{ativo:true,titulo:'Tabela de preços',categorias:[{nome:'Brinquedos',itens:[{nome:'Pula-pula',desc:'15 minutos',preco:'10'},{nome:'Piscina de bolinhas',desc:'20 minutos',preco:'12,50'}]}]}});
+
+let db,erroSalvar=false;
+function ler(){
+  try{const x=JSON.parse(localStorage.getItem(CHAVE));if(x&&Array.isArray(x.clientes))return{clientes:x.clientes.map(normalizar),sel:x.sel,usuario:lerUsuario(x.usuario),ajuda:x.ajuda!==false};}catch(e){}
+  const e=exemplo();return{clientes:[e],sel:e.id,usuario:'',ajuda:true};
+}
+function gravar(){
+  try{localStorage.setItem(CHAVE,JSON.stringify(db));erroSalvar=false;return true;}
+  catch(e){if(!erroSalvar)toast('Não consegui salvar neste aparelho. Toque em Salvar backup agora.');erroSalvar=true;return false;}
+}
+const cli=()=>db.clientes.find(c=>c.id===db.sel)||db.clientes[0]||null;
+db=ler();
+
+/* ---------- links ---------- */
+function url(v){ // devolve só http(s) válido
+  v=String(v||'').trim();if(!v)return'';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;
+  try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&/\./.test(u.hostname)&&!u.username?u.href:'';}catch(e){return'';}
+}
+const arroba=c=>{let u=c.instaUser.trim().replace(/^@+/,'');
+  const m=(/instagram\.com/i.test(u)?u:u?'':c.instaUrl).match(/instagram\.com\/([\w.]+)/i);if(m)u=m[1];return u.replace(/[^\w.]/g,'');};
+const L={
+  google:c=>url(c.google),
+  instagram:c=>url(c.instaUrl)||(arroba(c)?'https://www.instagram.com/'+arroba(c)+'/':''),
+  whatsapp:c=>{let n=c.whats.numero.replace(/\D/g,'').replace(/^0+/,'');if(n.length===10||n.length===11)n='55'+n;
+    return n.length>=12?'https://wa.me/'+n+(c.whats.msg.trim()?'?text='+encodeURIComponent(c.whats.msg.trim()):''):'';},
+  maps:c=>url(c.maps)||(c.endereco.trim()?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.endereco.trim()):''),
+  extra:c=>url(c.extra.url)
+};
+const enderecoPagina=c=>db.usuario&&c.slug?`https://${db.usuario}.github.io/${c.slug}/`:'';
+const urlFinal=c=>url(c.arte.url)||(c.arte.url.trim()?'':c.modo==='direto'?L[c.direto](c):enderecoPagina(c));
+const modelo=c=>c.modo!=='direto'?c.arte.modelo:['google','instagram'].includes(c.direto)?c.direto:'hub';
+function preco(p){
+  p=String(p).trim().replace(/^R\$\s*/i,'');if(!p)return'';
+  let n=null;
+  if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(p))n=+p.replace(/\./g,'').replace(',','.');
+  else if(/^\d+([.,]\d{1,2})?$/.test(p))n=+p.replace(',','.');
+  return n===null?p:'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function tinta(hex){ // preto ou branco, o que contrastar mais
+  const l=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);
+  const y=.2126*l[0]+.7152*l[1]+.0722*l[2];return 1.05/(y+.05)>=(y+.05)/.05?'#fff':'#111827';
+}
+const iniciais=c=>(c.iniciais.trim()||c.nome.replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(p=>p[0]||'').join('')).toUpperCase().slice(0,3);
+
+/* ---------- página pública ---------- */
+const svg=(d,cheio)=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${cheio?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+const IC={
+  google:svg('<path d="M12 2.500l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.300l-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/>',1),
+  instagram:svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.300 6.700h.01"/>'),
+  whatsapp:svg('<path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.300z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.5-1.800-2.200-1-1 1c-1.200-.5-2-1.300-2.500-2.500l1-1-1-2.200z"/>'),
+  pix:svg('<path d="M12 2.800l9.200 9.200-9.200 9.200L2.800 12z"/><path d="M7.500 7.500L12 12l4.500-4.500M7.500 16.500L12 12l4.500 4.500"/>'),
+  wifi:svg('<path d="M2.500 9a14 14 0 0 1 19 0M5.800 12.600a9 9 0 0 1 12.400 0M9 16.200a4.500 4.500 0 0 1 6 0M12 19.700h.01"/>'),
+  maps:svg('<path d="M12 21.500s7-6.300 7-11.500a7 7 0 1 0-14 0c0 5.200 7 11.500 7 11.500z"/><circle cx="12" cy="10" r="2.500"/>'),
+  extra:svg('<path d="M10 14a4 4 0 0 0 5.700 0l3.500-3.500a4 4 0 0 0-5.700-5.700L12.500 6M14 10a4 4 0 0 0-5.700 0l-3.500 3.500a4 4 0 0 0 5.700 5.700l1-1.200"/>'),
+  cardapio:svg('<path d="M5 3.500h14v17H5zM8.500 8h7M8.500 12h7M8.500 16h4"/>'),
+  seta:svg('<path d="M9 5l7 7-7 7"/>')
+};
+const CSS_PUB=`*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#F8FAFC;color:#0F172A;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
+main{max-width:480px;margin:auto;padding:28px 16px calc(32px + env(safe-area-inset-bottom))}
+header{text-align:center;margin-bottom:22px}
+.lg{width:88px;height:88px;margin:0 auto 12px;border-radius:24px;display:grid;place-items:center;font-size:30px;font-weight:700;background:var(--c);color:var(--t);overflow:hidden}
+.lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+h1{font-size:25px;line-height:1.2;margin:0;overflow-wrap:anywhere}header p{margin:6px 0 0;color:#475569}
+.k{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 14px;margin-bottom:12px;background:#fff;border:1px solid #E2E8F0;border-radius:18px;color:inherit;text-decoration:none;text-align:left}
+a.k:active,summary.k:active{background:#F1F5F9}
+.i{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;color:#fff}.i svg{width:25px;height:25px}
+.x{flex:1;min-width:0;overflow-wrap:anywhere}.x b{display:block;font-size:17px;line-height:1.3}.x span{font-size:14px;color:#475569}
+.s{width:20px;height:20px;flex:none;color:#94A3B8}.s svg{display:block;width:20px;height:20px}
+.google{background:#FBBC04;color:#fff}a.google-k{border-color:#1A73E8}.google-k .x b{color:#1A73E8}
+.instagram{background:linear-gradient(45deg,#FCAF45,#E1306C 50%,#833AB4)}.whatsapp{background:#128C7E}.pix{background:#32BCAD}.wifi{background:linear-gradient(135deg,#1E3A8A,#0EA5E9)}.maps{background:#475569}.extra,.cardapio{background:var(--c);color:var(--t)}
+.b{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:14px;margin-bottom:12px}.b .k{border:0;padding:0;margin:0 0 12px;min-height:44px}
+dl{margin:0 0 12px;padding:10px 12px;background:#F8FAFC;border-radius:12px}dt{font-size:13px;color:#475569}dd{margin:0 0 6px;font-weight:600;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}dd:last-child{margin:0}
+.bt{display:flex;gap:8px;flex-wrap:wrap}
+button,.zap{flex:1 1 130px;min-height:52px;border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer;color:#fff;background:#0F172A;touch-action:manipulation}
+button.p{background:#32BCAD;color:#062F2B}button.w{background:#1E3A8A}button.o{background:#E0F2FE;color:#1E3A8A}
+.zap{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#128C7E;margin-top:16px}.zap svg{width:24px;height:24px}
+:focus-visible{outline:3px solid #1A73E8;outline-offset:2px}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}details .s{transform:rotate(90deg)}details[open] .s{transform:rotate(-90deg)}
+.m{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:16px;margin-bottom:12px}.m h2{font-size:21px;margin:0 0 4px}.m h3{font-size:16px;margin:20px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--c)}
+.it{display:flex;gap:14px;justify-content:space-between;padding:11px 0;border-bottom:1px solid #F1F5F9}.it b{font-weight:600}.it div{min-width:0;overflow-wrap:anywhere}.it span{display:block;font-size:14px;color:#475569}.it strong{flex:none;max-width:45%;text-align:right;font-variant-numeric:tabular-nums}
+.ct{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px}.ct a{flex:none;min-height:52px;display:flex;align-items:center;padding:0 18px;border-radius:26px;background:#F1F5F9;color:#0F172A;text-decoration:none;font-weight:600}
+#t{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:420px;margin:auto;background:#0F172A;color:#fff;border-radius:14px;padding:14px 18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .15s}#t.on{opacity:1;pointer-events:auto}#t input{display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;color:#0F172A;background:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#t{transition:none}}`;
+// 1) clipboard moderna, 2) execCommand, 3) mostra o texto selecionado para copiar à mão
+const JS_PUB=`(function(){var t=document.getElementById('t'),h;
+function aviso(m){t.textContent=m;t.className='on';clearTimeout(h);h=setTimeout(function(){t.className=''},2200)}
+function manual(v){clearTimeout(h);t.textContent='Segure o texto abaixo para copiar:';var i=document.createElement('input');i.readOnly=true;i.value=v;t.appendChild(i);t.className='on';i.focus();i.select();h=setTimeout(function(){t.className=''},15000)}
+function antigo(v,m){var a=document.createElement('textarea'),ok=false;a.value=v;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,v.length);try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok?aviso(m):manual(v)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var v=b.getAttribute('data-copy'),m=b.getAttribute('data-ok');
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(function(){aviso(m)},function(){antigo(v,m)})}else antigo(v,m)})})();`;
+
+function menuHtml(c){
+  const cats=c.cardapio.categorias.map(k=>({nome:k.nome.trim(),itens:k.itens.filter(i=>i.nome.trim())})).filter(k=>k.itens.length);
+  if(!cats.length)return'';
+  const w=L.whatsapp(c), nomeadas=cats.filter(k=>k.nome);
+  return (nomeadas.length>1?`<div class="ct">${cats.map((k,i)=>k.nome?`<a href="#c${i}">${esc(k.nome)}</a>`:'').join('')}</div>`:'')+
+    cats.map((k,i)=>`<section id="c${i}">${k.nome?`<h3>${esc(k.nome)}</h3>`:''}${k.itens.map(x=>`<div class="it"><div><b>${esc(x.nome)}</b>${x.desc.trim()?`<span>${esc(x.desc)}</span>`:''}</div>${preco(x.preco)?`<strong>${esc(preco(x.preco))}</strong>`:''}</div>`).join('')}</section>`).join('')+
+    (w?`<a class="zap" href="${esc(w)}" target="_blank" rel="noopener">${IC.whatsapp}Chamar no WhatsApp</a>`:'');
+}
+function pagina(c){
+  const card=(t,href,tit,sub)=>href?`<a class="k ${t}-k" href="${esc(href)}" target="_blank" rel="noopener"><span class="i ${t}">${IC[t]}</span><span class="x"><b>${esc(tit)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span><span class="s">${IC.seta}</span></a>`:'';
+  const cab=(t,tit)=>`<div class="k"><span class="i ${t}">${IC[t]}</span><span class="x"><b>${tit}</b></span></div>`;
+  const pix=c.pix.chave.trim(),rede=c.wifi.rede.trim(),senha=c.wifi.senha.trim();
+  const menu=menuHtml(c),tit=c.cardapio.titulo.trim()||'Cardápio';
+  const insta=arroba(c);
+  const links=card('google',L.google(c),'Avalie no Google','Leva menos de um minuto')+
+    card('instagram',L.instagram(c),'Siga no Instagram',insta?'@'+insta:'')+
+    card('whatsapp',L.whatsapp(c),'Fale no WhatsApp','')+
+    (c.modo==='hub'&&c.cardapio.ativo&&menu?`<details><summary class="k"><span class="i cardapio">${IC.cardapio}</span><span class="x"><b>${esc(tit)}</b></span><span class="s">${IC.seta}</span></summary><div class="m">${menu}</div></details>`:'')+
+    (pix?`<section class="b">${cab('pix','Pague no Pix')}<dl>${c.pix.beneficiario.trim()?`<dt>Quem recebe</dt><dd>${esc(c.pix.beneficiario)}</dd>`:''}<dt>Chave (${esc(c.pix.tipo)})</dt><dd>${esc(pix)}</dd></dl><div class="bt"><button type="button" class="p" data-copy="${esc(pix)}" data-ok="Chave Pix copiada">Copiar chave Pix</button></div></section>`:'')+
+    (rede?`<section class="b">${cab('wifi','Conecte no Wi-Fi')}<dl><dt>Rede</dt><dd>${esc(rede)}</dd>${senha?`<dt>Senha</dt><dd>${esc(senha)}</dd>`:''}</dl><div class="bt">${senha?`<button type="button" class="w" data-copy="${esc(senha)}" data-ok="Senha do Wi-Fi copiada">Copiar senha</button>`:''}<button type="button" class="o" data-copy="${esc(rede)}" data-ok="Nome da rede copiado">Copiar rede</button></div></section>`:'')+
+    card('maps',L.maps(c),'Como chegar',c.endereco.trim())+
+    card('extra',L.extra(c),c.extra.rotulo.trim()||'Saiba mais','');
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8FAFC">
+<title>${esc(c.nome||'Bem-vindo')}</title>
+<link rel="icon" href="data:,">
+<style>:root{--c:${c.cor};--t:${tinta(c.cor)}}
+${CSS_PUB}</style>
+</head>
+<body>
+<main>
+<header><div class="lg">${c.logo?`<img src="${c.logo}" alt="">`:esc(iniciais(c))}</div><h1>${esc(c.nome)}</h1>${c.subtitulo.trim()?`<p>${esc(c.subtitulo)}</p>`:''}${c.horario.trim()?`<p>${esc(c.horario)}</p>`:''}</header>
+${c.modo==='cardapio'&&menu?`<section class="m"><h2>${esc(tit)}</h2>${menu}</section>`:''}
+${links}
+</main>
+<div id="t" role="status"></div>
+<script>${JS_PUB}<\/script>
+</body>
+</html>
+`;
+}
+
+/* ---------- interface ---------- */
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',2600);}
+function perguntar(titulo,texto,botoes){return new Promise(ok=>{const d=$('#dlg');
+  d.innerHTML=`<h3>${esc(titulo)}</h3><p>${esc(texto)}</p>`+botoes.map(([v,r,k])=>`<button value="${v}" class="${k||''}">${esc(r)}</button>`).join('')+'<button value="">Cancelar</button>';
+  d.onclick=e=>{if(e.target.tagName==='BUTTON')d.close(e.target.value);};d.returnValue='';
+  d.onclose=()=>ok(d.returnValue);d.showModal();});}
+function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);}
+async function copiar(v,m){
+  try{await navigator.clipboard.writeText(v);}
+  catch(e){const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}a.remove();if(!ok)return toast('Não consegui copiar. Toque de novo.');}
+  toast(m);
+}
+const avatar=c=>`<div class="av" style="background:${c.cor};color:${tinta(c.cor)}">${c.logo?`<img src="${c.logo}" alt="">`:esc(iniciais(c))}</div>`;
+const NOME_MODO={direto:'Link direto',hub:'Página com botões',cardapio:'Cardápio ou preços'};
+function lista(){
+  $('#lista').innerHTML=db.clientes.map(c=>`<div class="cli ${c.id===db.sel?'sel':''}" data-id="${c.id}"><div class="cab">${avatar(c)}<div><b>${esc(c.nome||'Sem nome')}</b><span class="mut">${NOME_MODO[c.modo]}</span></div></div>
+<div class="linha"><button class="pri" data-a="editar">Editar</button><button data-a="duplicar">Duplicar</button><button class="bad" data-a="excluir">Excluir</button></div></div>`).join('')||'<p class="mut">Nenhum cliente ainda. Toque em Novo cliente ou abra um backup.</p>';
+}
+let aba='clientes';
+const larga=matchMedia('(min-width:1000px)');
+function irPara(a){
+  if(a!=='clientes'&&!cli()){toast('Crie um cliente primeiro.');a='clientes';}
+  const mudou=a!==aba;aba=a;
+  $$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===a));
+  const duplo=a==='editar'&&larga.matches;
+  $('#main').classList.toggle('duplo',duplo);
+  ['clientes','editar','preview','arte'].forEach(x=>$('#a-'+x).hidden=!(x===a||(duplo&&x==='preview')));
+  if(a==='clientes')lista();
+  if(a==='preview'||duplo)preview();
+  if(a==='arte')arte();
+  if(mudou)scrollTo(0,0);
+}
+larga.addEventListener('change',()=>irPara(aba));
+const pega=(o,p)=>p.split('.').reduce((x,k)=>x[k],o);
+function poe(o,p,v){const k=p.split('.'),u=k.pop();k.reduce((x,y)=>x[y],o)[u]=v;}
+
+function preencher(){
+  const c=cli();$('#atual').textContent=c?c.nome||'Sem nome':'';if(!c)return;
+  $$('[data-b]').forEach(e=>{const v=pega(c,e.dataset.b);e.type==='checkbox'?e.checked=v:e.value=v;});
+  $$('[name=modo]').forEach(r=>r.checked=r.value===c.modo);
+  $('#arqLogo').value='';visivel();categorias();
+}
+function visivel(){
+  const c=cli(),d=c.modo==='direto';
+  $('#destino').hidden=!d;$$('.soPagina').forEach(x=>x.hidden=d);
+  $$('details[data-s]').forEach(s=>s.hidden=d&&s.dataset.s!==c.direto);
+  if(d)$(`details[data-s=${c.direto}]`).open=true;
+  if(c.modo==='cardapio')$('details[data-s=cardapio]').open=true;
+  $('#cardAtivo').hidden=c.modo!=='hub';
+  $('#tiraLogo').hidden=!c.logo;
+}
+let ts,tp;
+function mudou(){
+  const c=cli();c.em=Date.now();$('#atual').textContent=c.nome||'Sem nome';
+  clearTimeout(ts);ts=setTimeout(gravar,250);
+  clearTimeout(tp);tp=setTimeout(()=>{if(!$('#a-preview').hidden)preview();if(aba==='arte')arte();},200);
+}
+function categorias(){
+  $('#cats').innerHTML=cli().cardapio.categorias.map((k,i)=>`<div class="cat" data-i="${i}"><div class="topo"><label class="c">Categoria<input data-f="nome" value="${esc(k.nome)}"></label>${i?'<button type="button" data-m="subcat" aria-label="Subir categoria">↑</button>':''}<button type="button" class="bad" data-m="delcat" aria-label="Remover categoria">✕</button></div>
+${k.itens.map((x,j)=>`<div class="item" data-j="${j}"><div class="topo"><label class="c">Item<input data-f="nome" value="${esc(x.nome)}"></label>${j?'<button type="button" data-m="subitem" aria-label="Subir item">↑</button>':''}<button type="button" class="bad" data-m="delitem" aria-label="Remover item">✕</button></div><div class="g3"><label class="c">Descrição curta<input data-f="desc" value="${esc(x.desc)}"></label><label class="c">Preço (R$)<input data-f="preco" inputmode="decimal" value="${esc(x.preco)}"></label></div></div>`).join('')}
+<button type="button" data-m="additem" style="width:100%">Adicionar item</button></div>`).join('');
+}
+
+/* ---------- preview ---------- */
+let rolagem=0,rolagemId='';
+addEventListener('message',e=>{if(e.source===$('#pv').contentWindow&&e.data&&typeof e.data.y==='number')rolagem=e.data.y;});
+const MARCA=/COLE[_-]|exemplo|troque-esta|90000-0000/i;
+function pendencias(c){
+  const usa=c.modo==='direto'?[[{google:c.google,instagram:c.instaUser+c.instaUrl,whatsapp:c.whats.numero,maps:c.maps,extra:c.extra.url}[c.direto],'o link que a placa abre']]
+    :[[c.google,'link do Google'],[c.instaUser+c.instaUrl,'Instagram'],[c.pix.chave+c.pix.beneficiario,'Pix'],[c.wifi.senha,'senha do Wi-Fi'],[c.whats.numero,'WhatsApp']];
+  const a=[],troca=usa.filter(x=>MARCA.test(x[0])).map(x=>x[1]);
+  if(troca.length)a.push('Isto ainda é de mentira, troque em Editar: '+troca.join(', ')+'.');
+  if(c.modo!=='direto'){
+    const ruins=[['google',c.google,'Google'],['instagram',c.instaUrl,'Instagram'],['whatsapp',c.whats.numero,'WhatsApp (faltou o DDD?)'],['extra',c.extra.url,'outro botão']].filter(([k,v])=>v.trim()&&!(k==='instagram'?url(v):L[k](c))).map(x=>x[2]);
+    if(c.maps.trim()&&!url(c.maps))ruins.push('mapa');
+    if(ruins.length)a.push('Algo foi digitado errado e não vai aparecer na página. Confira: '+ruins.join(', ')+'.');
+    if(!c.slug)a.push('Falta o apelido no endereço. Preencha em Editar, Nome e aparência.');
+    if(c.modo==='cardapio'&&!menuHtml(c))a.push('O cardápio está vazio. Adicione itens em Editar.');
+  }
+  if(c.slug&&db.clientes.some(o=>o!==c&&o.slug===c.slug))a.push('Outro cliente já usa o apelido "'+c.slug+'". Troque um deles, senão uma página apaga a outra.');
+  return a;
+}
+function enderecoTela(){const c=cli(),u=c&&enderecoPagina(c);$('#endereco').textContent=u?'A página vai ficar em: '+u:'';}
+const avisos=(l,k)=>l.map(m=>`<div class="aviso ${k||''}">${esc(m)}</div>`).join('');
+function preview(){
+  const c=cli();if(!c)return;
+  const d=c.modo==='direto';
+  $('#pvAvisos').innerHTML=avisos(pendencias(c));
+  enderecoTela();if(document.activeElement!==$('#usuario'))$('#usuario').value=db.usuario;
+  $('#pvPagina').hidden=d;$('#pvDireto').hidden=!d;
+  if(d){const u=L[c.direto](c);
+    $('#pvDireto').innerHTML=`<p>Com Link direto não existe página. A placa abre este link na hora:</p>${u?`<p><code>${esc(u)}</code></p><div class="linha"><button class="pri" data-ir="testar">Testar o link</button><button data-ir="arte">Fazer a placa</button></div>`:'<div class="aviso erro">O link está vazio ou digitado errado. Corrija em Editar.</div>'}`;return;}
+  if(rolagemId!==c.id){rolagem=0;rolagemId=c.id;}
+  $('#pv').srcdoc=pagina(c).replace(/<\/body>\s*<\/html>\s*$/,()=>`<script>scrollTo({top:${Number(rolagem)||0},behavior:'instant'});addEventListener('scroll',function(){parent.postMessage({y:scrollY},'*')});<\/script></body></html>`);
+}
+
+/* ---------- arte + QR ---------- */
+const LIB='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+let lib='carregando';
+function carregarLib(){
+  lib='carregando';const s=document.createElement('script');s.src=LIB;s.async=true;
+  const fim=ok=>{lib=ok&&typeof qrcode==='function'?'ok':'erro';if(lib==='ok'&&qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];if(aba==='arte')arte();};
+  s.onload=()=>fim(true);s.onerror=()=>{s.remove();fim(false);};document.head.appendChild(s);
+}
+addEventListener('online',()=>{if(lib==='erro')carregarLib();});
+function matriz(texto){try{const q=qrcode(0,'M');q.addData(texto);q.make();return q;}catch(e){return null;}}
+
+const FONTE='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+function textoPlaca(c){
+  const m=modelo(c),i=arroba(c);
+  if(m==='google')return{t:'Avalie no Google',s:'Sua opinião ajuda muito a gente',r:'★★★★★',cr:'#FBBC04',cores:['#1A73E8','#FBBC04'],c:'#1A73E8'};
+  if(m==='instagram')return{t:'Siga no Instagram',s:'Novidades e promoções por lá',r:i?'@'+i:'',cores:['#833AB4','#E1306C','#FCAF45'],c:'#833AB4'};
+  if(m==='pix')return{t:'Pague no Pix',s:'Abra, copie a chave e cole no app do banco',r:c.pix.beneficiario.trim(),cores:['#32BCAD','#32BCAD'],c:'#1B8F83'};
+  if(m==='wifi')return{t:'Conecte no Wi-Fi',s:'Abra e copie a senha com um toque',r:c.wifi.rede.trim()?'Rede: '+c.wifi.rede.trim():'',cores:['#1E3A8A','#0EA5E9'],c:'#1E3A8A'};
+  const cor=c.cor;
+  if(c.modo==='direto')return{t:{whatsapp:'Fale no WhatsApp',maps:'Como chegar',extra:c.extra.rotulo.trim()||'Acesse aqui'}[c.direto],s:c.subtitulo.trim(),r:'',cores:[cor,cor],c:cor};
+  const tem=[[L.google(c),'Avaliação'],[L.instagram(c),'Instagram'],[(c.modo==='cardapio'||c.cardapio.ativo)&&menuHtml(c),c.cardapio.titulo.trim()||'Cardápio'],[c.pix.chave.trim(),'Pix'],[c.wifi.rede.trim(),'Wi-Fi'],[L.whatsapp(c),'WhatsApp']].filter(x=>x[0]).map(x=>x[1]);
+  return{t:'Tudo em um só lugar',s:tem.slice(0,5).join('  ·  '),r:'',cores:[cor,cor],c:cor};
+}
+let versaoArte=0,artePronta=false;
+async function arte(){
+  const c=cli();if(!c)return;const v=++versaoArte;
+  const final=urlFinal(c),digitou=c.arte.url.trim();
+  const erros=[],alertas=[];let q=null;
+  if(digitou&&!final)erros.push('Este link parece digitado errado. Apague o que está em Usar outro link.');
+  else if(!final)alertas.push(c.modo==='direto'?'Falta o link que a placa abre. Preencha em Editar.':!db.usuario?'Falta seu nome de usuário no GitHub. Preencha em Ver página, na parte Colocar na internet. Depois disso o QR aparece sozinho.':'Falta o apelido no endereço. Preencha em Editar, Nome e aparência.');
+  if(final&&lib==='ok'){q=matriz(final);if(!q)erros.push('Este link é comprido demais para um QR.');}
+  if(final&&c.modo!=='direto'&&c.slug){let p='';try{p=new URL(final).pathname;}catch(e){}if(!p.replace(/\/(index\.html)?$/,'').endsWith('/'+c.slug))alertas.push('Atenção: este link não termina com "'+c.slug+'", o apelido deste cliente. Pode ser a página de outro. Confira antes de imprimir.');}
+  if(c.modo!=='direto'){const f={google:[L.google(c),'o link do Google'],instagram:[L.instagram(c),'o Instagram'],pix:[c.pix.chave.trim(),'a chave Pix'],wifi:[c.wifi.rede.trim(),'o Wi-Fi']}[modelo(c)];
+    if(f&&!f[0])alertas.push('A placa promete isto, mas falta '+f[1]+' na página. Preencha em Editar.');}
+  if(final&&!digitou&&MARCA.test(final))alertas.push('Este QR ainda leva a um link de mentira. Troque em Editar.');
+  let h=avisos(erros,'erro')+avisos(alertas);
+  if(lib==='erro')h='<div class="aviso erro"><b>Sem internet, não dá para criar o QR.</b> Conecte o aparelho e toque no botão abaixo.<button type="button" id="tentar">Tentar de novo</button></div>'+h;
+  if(lib==='carregando')h='<div class="aviso">Preparando o QR...</div>'+h;
+  $('#arteAvisos').innerHTML=h;
+  $('#linkPlaca').innerHTML=final?'<b>A placa abre:</b><br>'+esc(final):'';$('#lblModelo').hidden=c.modo==='direto';
+  let logo=null;
+  if(c.logo){logo=new Image();logo.src=c.logo;try{await logo.decode();}catch(e){logo=null;}}
+  if(v!==versaoArte)return;
+  desenhar(c,q,logo,final);
+  artePronta=!!q;$('#baixarPng').disabled=!q;$('#copiarUrl').disabled=!final;
+}
+function desenhar(c,q,logo,final){
+  const x=$('#cv').getContext('2d'),P=textoPlaca(c);
+  const cabe=(t,max,tam,peso)=>{do{x.font=`${peso} ${tam}px ${FONTE}`;}while(x.measureText(t).width>max&&--tam>20);return t;};
+  const curto=(t,max)=>{if(x.measureText(t).width<=max)return t;while(t&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…';};
+  x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,1200,1200);
+  const g=x.createLinearGradient(0,0,1200,0);P.cores.forEach((k,i)=>g.addColorStop(i/(P.cores.length-1),k));
+  x.fillStyle=g;x.fillRect(0,0,1200,22);x.fillRect(0,1178,1200,22);
+  x.textBaseline='alphabetic';x.textAlign='center';
+  // nome do cliente, com a logo ao lado
+  const nome=cabe(c.nome||'',logo?900:1040,46,600),L1=x.measureText(nome).width,lx=logo?100:0;
+  x.fillStyle='#374151';x.fillText(nome,600+lx/2,126);
+  if(logo){const e=Math.min(80/logo.width,80/logo.height),w=logo.width*e,a=logo.height*e;x.drawImage(logo,600+lx/2-L1/2-20-w,110-a/2,w,a);}
+  x.fillStyle='#111827';x.fillText(cabe(P.t,1060,108,800),600,262);
+  if(P.s){x.fillStyle='#4B5563';x.fillText(curto(cabe(P.s,1060,40,400),1060),600,330);}
+  // esquerda: celular recebendo o sinal NFC
+  x.strokeStyle=P.c;x.fillStyle=P.c;x.lineWidth=16;x.lineCap='round';x.lineJoin='round';
+  x.beginPath();x.roundRect(135,470,180,330,34);x.stroke();
+  x.beginPath();x.moveTo(205,750);x.lineTo(245,750);x.stroke();
+  [70,125,180].forEach(r=>{x.beginPath();x.arc(320,635,r,-.72,.72);x.stroke();});
+  x.font=`800 54px ${FONTE}`;x.textAlign='center';x.fillText('NFC',225,632);
+  x.fillStyle='#111827';x.font=`700 44px ${FONTE}`;x.fillText('Aproxime o celular',315,950);
+  x.fillStyle='#4B5563';x.font=`400 32px ${FONTE}`;x.fillText('com o NFC ligado',315,996);
+  // direita: quadro do QR (módulos em pixels inteiros + margem branca de 4 módulos)
+  const X=610,Y=386,T=500;
+  x.strokeStyle=P.c;x.lineWidth=6;if(!q)x.setLineDash([18,16]);
+  x.beginPath();x.roundRect(X,Y,T,T,30);x.stroke();x.setLineDash([]);
+  if(q){const n=q.getModuleCount(),p=Math.floor((T-8)/(n+8)),o=Math.floor((T-n*p)/2);x.fillStyle='#000';
+    for(let l=0;l<n;l++)for(let k=0;k<n;k++)if(q.isDark(l,k))x.fillRect(X+o+k*p,Y+o+l*p,p,p);
+  }else{x.fillStyle='#6B7280';x.font=`400 34px ${FONTE}`;x.fillText(final?'Sem internet':'Falta o link',X+T/2,Y+T/2);}
+  x.fillStyle='#111827';x.font=`700 44px ${FONTE}`;x.fillText('ou aponte a câmera',X+T/2,950);
+  if(P.r){x.fillStyle=P.cr||P.c;x.fillText(curto(cabe(P.r,1040,P.cr?84:54,700),1040),600,1084);}
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aba]');if(b)irPara(b.dataset.aba);});
+$('#ajuda').open=db.ajuda;$('#ajuda').addEventListener('toggle',()=>{db.ajuda=$('#ajuda').open;gravar();});
+function adicionar(c){db.clientes.push(c);db.sel=c.id;gravar();preencher();}
+$('#novo').addEventListener('click',()=>{adicionar(normalizar({em:Date.now()}));irPara('editar');$('[data-b=nome]').focus();});
+$('#lista').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const c=db.clientes.find(o=>o.id===b.closest('[data-id]').dataset.id);if(!c)return;
+  if(b.dataset.a==='editar'){db.sel=c.id;gravar();preencher();irPara('editar');}
+  if(b.dataset.a==='duplicar'){
+    const n=normalizar({...JSON.parse(JSON.stringify(c)),id:uid(),em:Date.now()});n.nome=(c.nome||'Sem nome')+' (cópia)';n.arte.url='';
+    let s=(c.slug||'cliente')+'-copia',i=2;while(db.clientes.some(o=>o.slug===s))s=(c.slug||'cliente')+'-copia-'+i++;n.slug=s;
+    adicionar(n);lista();toast('Cópia criada. Toque em Editar para mudar o nome.');}
+  if(b.dataset.a==='excluir'&&await perguntar('Excluir '+(c.nome||'cliente')+'?','O cadastro some deste aparelho. Só dá para recuperar se você tiver um backup.',[['sim','Excluir','bad']])==='sim'){
+    db.clientes=db.clientes.filter(o=>o!==c);if(db.sel===c.id)db.sel=db.clientes[0]?db.clientes[0].id:'';gravar();preencher();lista();}
+});
+$('#exportar').addEventListener('click',()=>{const d=new Date(),h=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+  baixar(new Blob([JSON.stringify({app:'estudio_nfc',versao:1,exportadoEm:d.toISOString(),usuario:db.usuario,clientes:db.clientes},null,2)],{type:'application/json'}),`backup-estudio-nfc-${h}.json`);toast('Backup salvo nos Downloads.');});
+$('#importar').addEventListener('click',()=>$('#arqBackup').click());
+$('#arqBackup').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;let novos;
+  let gh='';try{const j=JSON.parse(await f.text());if(j.app!=='estudio_nfc'||!Array.isArray(j.clientes))throw 0;novos=j.clientes.filter(c=>c&&typeof c==='object').map(normalizar);gh=lerUsuario(j.usuario);}
+  catch(_){return toast('Este arquivo não é um backup do Estúdio NFC. O nome certo começa com backup-estudio-nfc.');}
+  const r=await perguntar('Abrir backup com '+novos.length+(novos.length===1?' cliente':' clientes'),'Na dúvida, escolha Juntar: nada do que está aqui é apagado e, se um cliente existir nos dois, fica a versão mais nova.',[['juntar','Juntar com os daqui','pri'],['trocar','Apagar os daqui e usar o backup','bad']]);
+  if(!r)return;
+  if(gh&&(!db.usuario||r==='trocar'))db.usuario=gh;
+  if(r==='trocar')db.clientes=novos;
+  else for(const n of novos){const i=db.clientes.findIndex(o=>o.id===n.id);if(i<0)db.clientes.push(n);else if(n.em>=db.clientes[i].em)db.clientes[i]=n;}
+  if(!db.clientes.some(c=>c.id===db.sel))db.sel=db.clientes[0]?db.clientes[0].id:'';
+  if(gravar())toast('Pronto, clientes carregados.');preencher();lista();
+});
+function aoDigitar(e){
+  const c=cli(),t=e.target;if(!c)return;
+  if(t.dataset.b){poe(c,t.dataset.b,t.type==='checkbox'?t.checked:t.value);
+    if(t.dataset.b==='direto'){visivel();}
+    mudou();}
+  else if(t.name==='modo'){c.modo=t.value;visivel();mudou();}
+  else if(t.dataset.f){const k=c.cardapio.categorias[t.closest('.cat').dataset.i],j=t.closest('.item');(j?k.itens[j.dataset.j]:k)[t.dataset.f]=t.value;mudou();}
+}
+$('#form').addEventListener('input',aoDigitar);$('#a-arte').addEventListener('input',aoDigitar);
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#form').addEventListener('change',e=>{const c=cli(),b=e.target.dataset.b;if(!c)return;
+  if(b==='slug')c.slug=slugar(c.slug);else if(b==='nome'&&!c.slug)c.slug=slugar(c.nome.replace(/\(.*?\)/g,''));else return;
+  $('[data-b=slug]').value=c.slug;mudou();});
+$('#form').addEventListener('click',e=>{
+  const b=e.target.closest('[data-m]');if(!b)return;const ks=cli().cardapio.categorias,ce=b.closest('.cat'),je=b.closest('.item'),i=ce?+ce.dataset.i:0,j=je?+je.dataset.j:0,m=b.dataset.m;
+  const sobe=(a,n)=>a.splice(n-1,0,a.splice(n,1)[0]);let foco='';
+  if(m==='addcat'){ks.push({nome:'',itens:[{nome:'',desc:'',preco:''}]});foco=`.cat[data-i="${ks.length-1}"] input`;}
+  if(m==='delcat')ks.splice(i,1);if(m==='subcat')sobe(ks,i);
+  if(m==='additem'){ks[i].itens.push({nome:'',desc:'',preco:''});foco=`.cat[data-i="${i}"] .item[data-j="${ks[i].itens.length-1}"] input`;}
+  if(m==='delitem')ks[i].itens.splice(j,1);if(m==='subitem')sobe(ks[i].itens,j);
+  categorias();mudou();if(foco)$(foco).focus();
+});
+$('#arqLogo').addEventListener('change',async e=>{
+  const f=e.target.files[0],c=cli();if(!f)return;const u=URL.createObjectURL(f);
+  try{const im=new Image();im.src=u;await im.decode();const w=im.naturalWidth||256,h=im.naturalHeight||256,k=Math.min(1,256/Math.max(w,h)),v=document.createElement('canvas');
+    v.width=Math.max(1,Math.round(w*k));v.height=Math.max(1,Math.round(h*k));const x=v.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,v.width,v.height);
+    c.logo=v.toDataURL('image/webp',.86);visivel();mudou();toast('Logo pronta.');
+  }catch(_){toast('Não consegui abrir essa imagem. Tente outra foto.');}
+  URL.revokeObjectURL(u);
+});
+$('#tiraLogo').addEventListener('click',()=>{cli().logo='';$('#arqLogo').value='';visivel();mudou();});
+$('#baixarHtml').addEventListener('click',()=>{baixar(new Blob([pagina(cli())],{type:'text/html;charset=utf-8'}),'index.html');toast('Página salva nos Downloads, com o nome index.html.');});
+$('#copiarHtml').addEventListener('click',()=>copiar(pagina(cli()),'Página copiada. Agora escolha o passo 2.'));
+$('#pvDireto').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;b.dataset.ir==='arte'?irPara('arte'):open(L[cli().direto](cli()),'_blank','noopener');});
+$('#arteAvisos').addEventListener('click',e=>{if(e.target.id==='tentar'){carregarLib();arte();}});
+$('#baixarPng').addEventListener('click',async()=>{await arte();if(!artePronta)return;const c=cli();
+  $('#cv').toBlob(b=>{if(!b)return toast('Não consegui criar a imagem. Tente de novo.');baixar(b,`placa-${c.slug||'cliente'}-${modelo(c)}.png`);toast('Placa salva nos Downloads.');},'image/png');});
+function gh(tipo){const c=cli();
+  if(!db.usuario){toast('Preencha primeiro seu nome de usuário no GitHub.');$('#usuario').focus();return;}
+  if(!c.slug){toast('Falta o apelido no endereço. Preencha em Editar.');return;}
+  const b=`https://github.com/${db.usuario}/${db.usuario}.github.io/`;
+  open(tipo==='novo'?b+'new/main?filename='+c.slug+'/index.html':tipo==='editar'?b+'edit/main/'+c.slug+'/index.html':enderecoPagina(c),'_blank','noopener');}
+$('#ghNovo').addEventListener('click',()=>gh('novo'));$('#ghEditar').addEventListener('click',()=>gh('editar'));$('#abrirPub').addEventListener('click',()=>gh('ver'));
+$('#usuario').addEventListener('input',e=>{db.usuario=lerUsuario(e.target.value);gravar();enderecoTela();});
+$('#usuario').addEventListener('change',e=>{if(e.target.value.trim()&&!db.usuario)toast('Esse nome de usuário parece errado. Use só letras, números e traço.');else e.target.value=db.usuario;});
+$('#copiarUrl').addEventListener('click',()=>copiar(urlFinal(cli()),'Link copiado. Cole no app que grava a etiqueta.'));
+addEventListener('pagehide',()=>{if(ts){clearTimeout(ts);gravar();}});
+addEventListener('storage',e=>{if(e.key===CHAVE&&e.newValue){clearTimeout(ts);ts=0;db=ler();preencher();irPara(aba);}});
+
+preencher();irPara('clientes');carregarLib();
+</script>
+</body>
+</html>
