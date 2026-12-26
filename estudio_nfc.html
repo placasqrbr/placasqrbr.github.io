@@ -224,7 +224,7 @@ main.duplo .fone{height:calc(100vh - 330px)}
 <ol><li><button type="button" id="copiarHtml">Copiar a página</button></li>
 <li>Escolha um:<button type="button" id="ghNovo">Primeira vez deste cliente</button><button type="button" id="ghEditar">Atualizar página que já existe</button></li>
 <li>No GitHub, toque no espaço grande e cole. Se for atualização, apague antes todo o texto antigo. Depois toque no botão verde <b>Commit changes</b> (salvar) duas vezes.</li>
-<li>Espere até 10 minutos.<button type="button" id="abrirPub">Abrir a página na internet</button></li></ol></div></details>
+<li>Espere até 10 minutos.<button type="button" id="conferir">Conferir se publicou certo</button><div id="resConf" aria-live="polite" style="margin-top:8px"></div><button type="button" id="abrirPub">Abrir a página na internet</button></li></ol></div></details>
 <button type="button" data-aba="arte" style="width:100%">Fazer a placa</button>
 </div>
 <div id="pvDireto"></div>
@@ -475,7 +475,7 @@ function preencher(){
   const c=cli();$('#atual').textContent=c?c.nome||'Sem nome':'';if(!c)return;
   $$('[data-b]').forEach(e=>{const v=pega(c,e.dataset.b);e.type==='checkbox'?e.checked=v:e.value=v;});
   $$('[name=modo]').forEach(r=>r.checked=r.value===c.modo);
-  $('#arqLogo').value='';nBusca++;$('#resultados').innerHTML='';$('#codigo').value='';$('#chaveG').value=db.chaveG;visivel();categorias();estados();modoBusca();
+  $('#arqLogo').value='';nBusca++;$('#resConf').innerHTML='';$('#resultados').innerHTML='';$('#codigo').value='';$('#chaveG').value=db.chaveG;visivel();categorias();estados();modoBusca();
 }
 function visivel(){
   const c=cli(),d=c.modo==='direto';
@@ -703,11 +703,35 @@ $('#form').addEventListener('click',e=>{
   if(m==='delitem')ks[i].itens.splice(j,1);if(m==='subitem')sobe(ks[i].itens,j);
   categorias();mudou();if(foco)$(foco).focus();
 });
+// Alguns celulares cortam textos copiados com mais de 20.000 letras. A logo fica pequena para a página caber.
+const LIMITE_COPIA=19000,LIMITE_LOGO=7000;
+function encolher(im,w,h){let u='';
+  for(const [lado,q]of [[176,.85],[176,.7],[144,.7],[128,.6],[96,.6],[72,.5]]){const k=Math.min(1,lado/Math.max(w,h)),v=document.createElement('canvas');v.width=Math.max(1,Math.round(w*k));v.height=Math.max(1,Math.round(h*k));
+    const x=v.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,v.width,v.height);u=v.toDataURL('image/webp',q);if(u.length<=LIMITE_LOGO)break;}
+  return u;}
+async function ajustarLogos(){ // logos salvas antes deste limite
+  let m=false;for(const c of db.clientes)if(c.logo.length>LIMITE_LOGO){const antes=c.logo;try{const im=new Image();im.src=antes;await im.decode();const n=encolher(im,im.naturalWidth,im.naturalHeight);if(c.logo===antes&&n.length<antes.length){c.logo=n;m=true;}}catch(e){}}
+  if(m){gravar();if(!$('#a-preview').hidden)preview();}}
+async function conferir(){
+  const c=cli(),u=enderecoPagina(c),R=$('#resConf');if(!u)return gh('ver');
+  R.innerHTML='<p>Conferindo...</p>';let h;
+  const limpo=t=>t.replace(/\r\n?/g,'\n').trim();
+  try{const f=await fetch(u+'?v='+Date.now(),{cache:'no-store'});
+    if(f.status===404)h=avisos(['Ainda não está na internet. Espere até 10 minutos e toque de novo.']);
+    else if(!f.ok)throw 0;
+    else{const t=limpo(await f.text());
+      h=t===limpo(pagina(c))?'<div class="aviso" style="background:#E3F5EE;color:#0B4F43"><b>Tudo certo!</b> A página na internet está igual à do Estúdio.</div>'
+        :!/<\/html>$/.test(t)||t.split('<!DOCTYPE').length>2?avisos(['A página foi colada incompleta ou com sobra do texto antigo. Copie de novo, toque em Atualizar página que já existe, apague tudo e cole.'],'erro')
+        :avisos(['A internet ainda mostra outra versão. Se você acabou de publicar, espere até 10 minutos e toque de novo. Se não, copie e publique outra vez.']);}
+  }catch(e){h=avisos(['Não consegui conferir agora. Veja se há internet e tente de novo.'],'erro');}
+  if(cli()===c)R.innerHTML=h;
+}
+$('#conferir').addEventListener('click',conferir);
 $('#arqLogo').addEventListener('change',async e=>{
   const f=e.target.files[0],c=cli();if(!f)return;const u=URL.createObjectURL(f);
-  try{const im=new Image();im.src=u;await im.decode();const w=im.naturalWidth||256,h=im.naturalHeight||256,k=Math.min(1,256/Math.max(w,h)),v=document.createElement('canvas');
+  try{const im=new Image();im.src=u;await im.decode();const w=im.naturalWidth||256,h=im.naturalHeight||256,k=Math.min(1,512/Math.max(w,h)),v=document.createElement('canvas');
     v.width=Math.max(1,Math.round(w*k));v.height=Math.max(1,Math.round(h*k));const x=v.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,v.width,v.height);
-    c.logo=v.toDataURL('image/webp',.86);visivel();mudou();toast('Logo pronta.');
+    c.logo=encolher(v,v.width,v.height);visivel();mudou();toast('Logo pronta.');
   }catch(_){toast('Não consegui abrir essa imagem. Tente outra foto.');}
   URL.revokeObjectURL(u);
 });
@@ -718,7 +742,10 @@ $('#chaveG').addEventListener('input',e=>{db.chaveG=e.target.value.trim();gravar
 $('#testarG').addEventListener('click',()=>{const u=L.google(cli());u?open(u,'_blank','noopener'):toast('Ainda não tem link. Procure o local primeiro.');});
 $('#tiraLogo').addEventListener('click',()=>{cli().logo='';$('#arqLogo').value='';visivel();mudou();});
 $('#baixarHtml').addEventListener('click',()=>{baixar(new Blob([pagina(cli())],{type:'text/html;charset=utf-8'}),'index.html');toast('Página salva nos Downloads, com o nome index.html.');});
-$('#copiarHtml').addEventListener('click',()=>copiar(pagina(cli()),'Página copiada. Agora escolha o passo 2.'));
+$('#copiarHtml').addEventListener('click',async()=>{
+  await ajustarLogos();const t=pagina(cli());
+  if(t.length>LIMITE_COPIA&&await perguntar('Esta página é grande','Alguns celulares cortam textos grandes ao copiar, e a página ficaria incompleta. Faça a publicação pelo PC. No celular, toque depois em Conferir se publicou certo.',[['copiar','Copiar mesmo assim','pri']])!=='copiar')return;
+  copiar(t,'Página copiada. Agora escolha o passo 2.');});
 $('#pvDireto').addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(!b)return;b.dataset.ir==='arte'?irPara('arte'):open(L[cli().direto](cli()),'_blank','noopener');});
 $('#arteAvisos').addEventListener('click',e=>{if(e.target.id==='tentar'){carregarLib();arte();}});
 $('#baixarPng').addEventListener('click',async()=>{await arte();if(!artePronta)return;const c=cli();
@@ -735,7 +762,7 @@ $('#copiarUrl').addEventListener('click',()=>copiar(urlFinal(cli()),'Link copiad
 addEventListener('pagehide',()=>{if(ts){clearTimeout(ts);gravar();}});
 addEventListener('storage',e=>{if(e.key===CHAVE&&e.newValue){clearTimeout(ts);ts=0;db=ler();preencher();irPara(aba);}});
 
-preencher();irPara('clientes');carregarLib();
+preencher();irPara('clientes');carregarLib();ajustarLogos();
 </script>
 </body>
 </html>
